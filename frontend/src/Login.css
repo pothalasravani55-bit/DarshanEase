@@ -1,0 +1,87 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fff3dc, #f5c477);
+}
+
+.login-box {
+  width: 350px;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #999;
+  text-align: center;
+}
+
+.login-box h1 {
+  color: #a34b08;
+}
+
+.login-box label {
+  display: block;
+  text-align: left;
+  margin-top: 15px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  box-sizing: border-box;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: #a34b08;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.login-box a {
+  color: #a34b08;
+}
+
+.login-page {
+  position: relative;
+  overflow: hidden;
+}
+
+.flowers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.flowers span {
+  position: absolute;
+  top: -50px;
+  font-size: 28px;
+  animation: falling 7s linear infinite;
+}
+
+@keyframes falling {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.login-box {
+  position: relative;
+  z-index: 2;
+}
