@@ -17,21 +17,23 @@ function Home() {
 
   // Fetch temples from backend
   useEffect(() => {
-    fetch("http://localhost:5000/api/temples")
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("Failed to fetch temples");
-        }
-        return res.json();
-      })
-      .then((data) => {
-        setTemples(data);
-      })
-      .catch((error) => {
-        console.error(error);
-        setError("Unable to load temples. Please check the backend.");
-      });
-  }, []);
+  const API_URL = import.meta.env.VITE_API_URL;
+
+  fetch(`${API_URL}/api/temples`)
+    .then((res) => {
+      if (!res.ok) {
+        throw new Error("Failed to fetch temples");
+      }
+      return res.json();
+    })
+    .then((data) => {
+      setTemples(data);
+    })
+    .catch((error) => {
+      console.error("Temple API Error:", error);
+      setError("Unable to load temples. Please check the backend.");
+    });
+}, []);
 
   // Existing local temple photos
   const templeImages = {
